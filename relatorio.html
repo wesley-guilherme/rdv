@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualização do Relatório</title>
+    <link rel="stylesheet" href="../rdv/css/relatorio.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<body>
+
+    <div id="relatorioContainer" class="relatorio"></div>
+    <button onclick="gerarPDF()">Salvar PDF</button>
+
+    <script>
+        function carregarRelatorioNaTela() {
+            const colaborador = localStorage.getItem("nome_colaborador") || "Não informado";
+            const setor = localStorage.getItem("setor_colaborador") || "Não informado";
+            const objetivo = localStorage.getItem("objetivo_viagem") || "Não informado";
+            
+            function formatarDataBR(dataISO) {
+                if (!dataISO ||  dataISO === "Não informado") return "Não informado";
+                const [ano, mes, dia ] = dataISO.split("-")
+                return `${dia}/${mes}/${ano}`;
+            }
+
+            const dataInicio = formatarDataBR(localStorage.getItem("dt_ini_via"));
+            const dataFim = formatarDataBR(localStorage.getItem("dt_fin_via"));
+            
+            const cidades = localStorage.getItem("cidades") || "Não informado";
+            const despesas = JSON.parse(localStorage.getItem("despesas")) || [];
+
+            const totalDespesa = localStorage.getItem("total_despesa") || "0.00";
+            const reembolso = localStorage.getItem("valor_reembolso") || "0.00";
+            const adiantamento = localStorage.getItem("info_adiantamento") || "0.00";
+            const vale = localStorage.getItem("valor_vale") || "0.00";
+            const troco = localStorage.getItem("valor_troco") || "0.00";
+
+            
+
+            let html = `
+            <h1 class ="rdv">RELATÓRIO DE DESPESAS E VIAGENS</h1>
+                <div class="info-block">
+    <div class="coluna">
+        <p><strong>COLABORADOR:</strong> ${colaborador}</p>
+        <p><strong>SETOR:</strong> ${setor}</p>
+        <p><strong>OBJETIVO:</strong> ${objetivo}</p>
+    </div>
+    <div class="coluna">
+        <p><strong>DATA INÍCIO:</strong> ${dataInicio}</p>
+        <p><strong>DATA FIM:</strong> ${dataFim}</p>
+        <p><strong>CIDADES:</strong> ${cidades}</p>
+    </div>
+</div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DIA</th>
+                            <th>DIA DA SEMANA</th>
+                            <th>ALMOÇO</th>
+                            <th>JANTAR</th>
+                            <th>TÁXI</th>
+                            <th>COMBUSTÍVEL</th>
+                            <th>PASSAGEM</th>
+                            <th>HOTEL</th>
+                            <th>OUTROS</th>
+                            <th>OBSERVAÇÃO</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+            despesas.forEach(l => {
+                html += `
+                    <tr>
+                        <td>${l.data}</td>
+                        <td>${l.dia}</td>
+                        <td>R$ ${parseFloat(l.almoco).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.jantar).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.taxi).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.combustivel).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.passagem).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.hotel).toFixed(2)}</td>
+                        <td>R$ ${parseFloat(l.outros).toFixed(2)}</td>
+                        <td>${l.observacao || "-"}</td>
+                        <td>R$ ${parseFloat(l.total).toFixed(2)}</td>
+                    </tr>`;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+
+                <div class="totalizadores">
+                    <p><strong>Total de Despesas:</strong> R$ ${totalDespesa}</p>
+                    <p><strong>Adiantamento:</strong> R$ ${adiantamento}</p>
+                    <p><strong>Vale:</strong> R$ ${vale}</p>
+                    <p><strong>Reembolso:</strong> R$ ${reembolso}</p>
+                    <p><strong>Troco:</strong> R$ ${troco}</p>
+                </div>
+
+                <div class="assinaturas">
+                    <p><strong>CONFIRMO:</strong></p>
+    <p>ASSINATURA DO COLABORADOR: ____________________________</p>
+                    <p>APROVADO: ____________________________</p>
+                    <p>CONFERIDO: ____________________________</p>
+                </div>
+            `;
+
+            document.getElementById("relatorioContainer").innerHTML = html;
+        }
+
+        function gerarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("p", "pt", "a4");
+
+            doc.html(document.getElementById("relatorioContainer"), {
+                callback: function (doc) {
+                    const url = doc.output("bloburl");
+                    window.open(url, "_blank");
+                },
+                margin: [20, 20, 20, 20],
+                autoPaging: true,
+                x: 10,
+                y: 10
+            });
+        }
+
+        window.onload = carregarRelatorioNaTela;
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+body {
+    background-color: aqua;
+    font-family:sans-serif;
+    margin: 0;
+}
+
+legend {
+    font-weight: bolder;
+}
+
+h1 {
+    text-align: center;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance:none;
+    margin: 0;
+}
+
+.acoes {
+    text-align: center;
+    align-items: center;
+}
+
+.acoes button {
+    padding-right: auto;
+    display: flexbox;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 20px;   
+    align-content: center;   
+    border: none;
+    cursor: pointer;
+}
+
+.acoes button:hover {
+    box-shadow: 1px 3px black;
+}
+
+.acoes button:active {
+    position: relative;
+    top: 5px;
+    box-shadow: none;
+}
+
+#salvar {
+    background-color: green;
+}
+
+#novo {
+    background-color: aliceblue;
+}
+
+#excluir {
+    background-color: red;
+}
+
+#imprimir {
+    background-color:chocolate
+}
+
+#compartilhar {
+    background-color: blue;
+}
+
+#pesquisar {
+    background-color:darkorange;
+}
+
+.icon {
+    font-size: 2em;
+    color: black;
+    padding: 3.5px;
+}
+
+.icon2 {
+    font-size: 2em;
+    color: black;
+    padding: 1.93px;
+    padding-top: 4px;
+}
+
+.icon3 {
+    font-size: 2em;
+    color: black;
+    padding: auto;
+    padding-top: 4px;
+}
+
+.icon4 {
+    font-size: 2em;
+    color: black;
+    padding: auto;
+    padding-top: 4px;
+}
+
+.icon5 {
+    font-size: 2em;
+    color: black;
+    padding: auto;
+    padding-top: 4px;
+}
+
+.tabela_lancamento {
+    display: flexbox;
+    text-align: end;
+}
+
+#lancamento {
+    width: 7%;
+}
+
+.colaborador {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    letter-spacing: 1.5px;
+}
+
+#codigo_colaborador {
+    width: 3%;
+}
+
+.lanc_desp {
+    display:flex;
+    gap: 10px;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+}
+
+.input-container div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+
+.input-container input {
+    width: 100%;
+    max-width: 150px;
+    text-align: center;
+}
+
+#desp_ok {
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.edit_desp_dia {
+    display: flex;
+    padding: 5px 3px;
+   
+}
+
+.edit_desp_dia > button {
+    margin: 10px;
+    border-radius: 5%;
+    cursor:pointer;
+}
+
+.visu_desp {
+    display: grid;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.visu_desp div {
+    border-bottom: 1px solid #ccc;
+    padding: 5px 0;
+    text-align: left;
+}
+
+.visu_desp .header {
+    font-weight: bold;
+    background-color: #eaeaea;
+}
+
+/* Opcional: Estilo para valores */
+.visu_desp .valor {
+    text-align: right;
+}
+
+.adiant {
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ gap: 10px;
+ justify-content: end;
+ padding: 10px;
+}
+
+.adiant[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.coluna {
+    text-align: end;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.fieldset {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.legend {
+    font-weight: bold;
+}
+
+.manuten_desp_dia {
+    border-radius: 50%;
+    padding: 10px;
+    text-align: center;
+}
+
+.linha_despesa.selecionada {
+    background-color: #ffeb3b; /* Amarelo claro */
+    border: 2px solid #fbc02d; /* Borda mais escura */
+}

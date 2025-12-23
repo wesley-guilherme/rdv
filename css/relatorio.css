@@ -1,0 +1,79 @@
+            body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .relatorio {
+            width: 210mm;
+            max-width: 100%;
+            margin: auto;
+            padding: 20mm;
+            background: #fff;
+            font-size: 11px;
+            line-height: 1.4;
+            color: #000;
+        }
+
+        .relatorio h2 {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 14pt;
+            margin-bottom: 10mm;
+            font-weight: bold;
+        } 
+        
+        .rdv {
+            text-align: center;
+        }
+
+        .info-block p {
+            margin: 2mm 0;
+        }
+
+        .info-block {
+            display: flex;
+            justify-content: space-between;
+            gap: 20mm;
+            margin-bottom: 10mm;
+        }
+
+        .info-block .coluna {
+        width: 48%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10mm;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 3px;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        .totalizadores {
+            margin-top: 10mm;
+        }
+
+        .totalizadores p {
+            margin: 2mm 0;
+        }
+
+        .assinaturas {
+            margin-top: 15mm;
+        }
+
+        .assinaturas p {
+            margin: 10mm 0 5mm;
+        }
+    
